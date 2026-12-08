@@ -132,7 +132,10 @@ jobs:
           username: ${{ secrets.DOCKERHUB_USERNAME }}
           password: ${{ secrets.DOCKERHUB_TOKEN }}
       - name: Create manifest list
+        # The glob must expand to the bare digest filenames: a full path in the
+        # reference (image@sha256:/tmp/digests/<hex>) is rejected by imagetools.
         run: |
+          cd /tmp/digests
           docker buildx imagetools create \
             $(jq -cr '.tags | map("-t " + .) | join(" ")' <<< "$DOCKER_METADATA_OUTPUT_JSON") \
-            $(printf 'simplyboo6/vimtur@sha256:%s ' /tmp/digests/*)
+            $(printf 'simplyboo6/vimtur@sha256:%s ' *)
