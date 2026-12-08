@@ -1143,9 +1143,9 @@ __metadata:
   linkType: hard
 
 "@vimtur/common@file:../common::locator=Vimtur%40workspace%3A.":
-  version: 5.0.0
-  resolution: "@vimtur/common@file:../common#../common::hash=5cea90&locator=Vimtur%40workspace%3A."
-  checksum: 10c0/caac2c5493bf8c57d938d2f1662b766fed4f25d550547fb3fb295d067ce5bd837264294ad46d8ace8b0191d4c5c4af931b6759f437050359f491256f25fb9199
+  version: 6.0.0
+  resolution: "@vimtur/common@file:../common#../common::hash=7e47f6&locator=Vimtur%40workspace%3A."
+  checksum: 10c0/df14ae5c074c034aa720fe80bc0039fb0296bb40f90010ec48734e0c1f341caa99796dd57b919b3757e726f79ec3c67da2328ca8c5ce9b9f655598e8bac42b91
   languageName: node
   linkType: hard
 
