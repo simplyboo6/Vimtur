@@ -10,13 +10,21 @@ on:
 
 jobs:
   api-tests:
-    name: API stability tests
+    name: API stability tests (${{ matrix.runner }})
     # Pinned rather than ubuntu-latest: latest moved to Ubuntu 26 (Oct 2026),
-    # whose apt ffmpeg/graphicsmagick are newer than the server supports and
+    # whose apt ffmpeg/imagemagick are newer than the server supports and
     # broke every fixture import. 24.04 matches the binary versions the suite
-    # is verified against; bump deliberately alongside the Docker image.
-    runs-on: ubuntu-24.04
-    timeout-minutes: 15
+    # is verified against; bump deliberately alongside the Docker image. The
+    # arm64 runner uses the matching 24.04 image so its apt binaries stay in
+    # step with the amd64 job.
+    strategy:
+      fail-fast: false
+      matrix:
+        runner:
+          - ubuntu-24.04
+          - ubuntu-24.04-arm
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 20
     # Skip onnxruntime-node's postinstall CUDA provider download: the suite
     # runs on CPU and the nuget fetch is ~271MB of dead weight without a GPU.
     env:
@@ -46,10 +54,16 @@ jobs:
         run: ./run-api-tests.sh
 
   database-tests:
-    name: Database tests
+    name: Database tests (${{ matrix.runner }})
     # See api-tests above for why this is pinned to 24.04.
-    runs-on: ubuntu-24.04
-    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        runner:
+          - ubuntu-24.04
+          - ubuntu-24.04-arm
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 20
     env:
       ONNXRUNTIME_NODE_INSTALL: skip
     steps:
@@ -71,10 +85,16 @@ jobs:
         run: ./run-tests.sh
 
   client-tests:
-    name: Client unit tests
+    name: Client unit tests (${{ matrix.runner }})
     # See api-tests above for why this is pinned to 24.04.
-    runs-on: ubuntu-24.04
-    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        runner:
+          - ubuntu-24.04
+          - ubuntu-24.04-arm
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 20
     steps:
       - name: Checkout
         uses: actions/checkout@v4

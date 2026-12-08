@@ -1,14 +1,21 @@
-version: '3'
 services:
   vimtur:
-    image: simplyboo6/vimtur:5
+    image: simplyboo6/vimtur:6
+    build: .
     environment:
       - CACHE_PATH=/cache/
       - DATA_PATH=/data/
+      - DATABASE=${DATABASE:-sqlite}
+      - DATABASE_URI
+      - DATABASE_DB
+      - DATABASE_PATH
+      - CONFIG_PATH
       - USERNAME
       - PASSWORD
     volumes:
       - ${DATA_DIR}:/data/
       - ${CACHE_DIR}:/cache/
     ports:
-      - '${PORT}:3523'
+      - '${PORT:-3523}:3523'
+    extra_hosts:
+      - 'host.docker.internal:host-gateway'
