@@ -196,14 +196,32 @@ export class ImportUtils {
         return 'still';
       case 'gif':
         return 'gif';
+      case '3g2':
+      case '3gp':
+      case 'asf':
       case 'avi':
-      case 'mp4':
+      case 'divx':
+      case 'f4v':
       case 'flv':
-      case 'wmv':
+      case 'm2p':
+      case 'm2t':
+      case 'm2ts':
+      case 'm4v':
+      case 'mkv':
       case 'mov':
-      case 'webm':
+      case 'mp4':
+      case 'mpe':
       case 'mpeg':
       case 'mpg':
+      case 'mts':
+      case 'ogv':
+      case 'rm':
+      case 'rmvb':
+      case 'ts':
+      case 'vob':
+      case 'webm':
+      case 'wmv':
+      case 'xvid':
         return 'video';
       default:
         throw new Error('Unknown filetype');
